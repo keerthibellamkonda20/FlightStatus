@@ -1,0 +1,69 @@
+<main class="shell">
+  <section class="lookup-panel">
+    <div>
+      <p class="eyebrow">SkyRoute Support</p>
+      <h1>Flight Status</h1>
+    </div>
+
+    <form class="search-form" (ngSubmit)="search()">
+      <label>
+        Flight number
+        <input name="flightNumber" [(ngModel)]="flightNumber" placeholder="SR101" autocomplete="off">
+      </label>
+
+      <label>
+        Date
+        <input name="date" [(ngModel)]="date" type="date">
+      </label>
+
+      <button type="submit" [disabled]="loading">
+        {{ loading ? 'Searching...' : 'Search' }}
+      </button>
+    </form>
+  </section>
+
+  <p *ngIf="error" class="error" role="alert">{{ error }}</p>
+
+  <section *ngIf="result" class="result-card" [class]="statusClass(result.status)">
+    <div class="result-header">
+      <div>
+        <p class="eyebrow">{{ result.provider }}</p>
+        <h2>{{ result.flightNumber }}</h2>
+      </div>
+      <span class="status-pill">{{ result.status }}</span>
+    </div>
+
+    <div class="details-grid">
+      <div>
+        <span>Scheduled departure</span>
+        <strong>{{ formatDateTime(result.scheduledDepartureUtc) }}</strong>
+      </div>
+      <div>
+        <span>Actual departure</span>
+        <strong>{{ formatDateTime(result.actualDepartureUtc) }}</strong>
+      </div>
+      <div>
+        <span>Scheduled arrival</span>
+        <strong>{{ formatDateTime(result.scheduledArrivalUtc) }}</strong>
+      </div>
+      <div>
+        <span>Actual arrival</span>
+        <strong>{{ formatDateTime(result.actualArrivalUtc) }}</strong>
+      </div>
+      <div *ngIf="result.terminal">
+        <span>Terminal</span>
+        <strong>{{ result.terminal }}</strong>
+      </div>
+      <div *ngIf="result.gate">
+        <span>Gate</span>
+        <strong>{{ result.gate }}</strong>
+      </div>
+      <div *ngIf="result.delayReason" class="wide">
+        <span>Delay reason</span>
+        <strong>{{ result.delayReason }}</strong>
+      </div>
+    </div>
+
+    <p class="message">{{ result.message }}</p>
+  </section>
+</main>

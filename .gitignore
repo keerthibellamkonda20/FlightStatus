@@ -1,0 +1,8 @@
+**/bin/
+**/obj/
+flight-status-ui/node_modules/
+flight-status-ui/dist/
+.vs/
+.vscode/
+*.user
+*.suo
